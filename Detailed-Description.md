@@ -4,37 +4,38 @@
 
 ## WordNet
 
-Türkçe WordNet KeNet'i yüklemek için
+To load the WordNet KeNet,
 
 	a = WordNet()
 
-Belirli bir WordNet'i yüklemek için
+To load a particular WordNet,
 
 	domain = WordNet("domain_wordnet.xml");
 
-Tüm synsetleri getirmek için
+To bring all the synsets,
 
 	synSetList(self) -> list
 
-Belirli bir synseti getirmek için
+To bring a particular synset,
 
 	getSynSetWithId(self, synSetId: str) -> SynSet
 
-Belirli bir kelimenin tüm anlamlarını (Synsetlerini) getirmek için
+And, to bring all the meanings (Synsets) of a particular word, the following is used.
 
 	getSynSetsWithLiteral(self, literal: str) -> list
 
 ## SynSet
 
-Bir synsetin eş anlamlı literallerini bulmak için Synonym elde edilir.
+Synonym is procured in order to find the synonymous literals of a synset.
 
 	getSynonym(self) -> Synonym
 	
-Bir synsetin içindeki Relation'ları indeks bazlı elde etmek için
+In order to obtain the Relations inside a synset as index based, the following method is used.
 
 	getRelation(self, index: int) -> Relation
 
-metodu ile bulunur. Örneğin, bir synsetin içindeki tüm ilişkiler
+For instance, all the relations in a synset,
+
 
 	for i in range(synset.relationSize()):
 		relation = synset.getRelation(i);
@@ -42,11 +43,11 @@ metodu ile bulunur. Örneğin, bir synsetin içindeki tüm ilişkiler
 
 ## Synonym
 
-Synonym'in içindeki literaller indeks bazlı
+The literals inside the Synonym are found as index based with the following method.
 
 	getLiteral(self, index: int) -> Literal
 
-metodu ile bulunur. Örneğin, bir synonym içindeki tüm literaller
+For example, all the literals inside a synonym,
 
 	for i in range(synonym.literalSize()):
 		literal = synonym.getLiteral(i);
